@@ -1,0 +1,176 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[slovene]{babel}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+
+\graphicspath{{Slike/}}
+
+\begin{document}
+\renewcommand*\contentsname{Kazalo}
+\renewcommand*\tablename{Tabela}
+\renewcommand*\figurename{Slika}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Large Univerza v Mariboru \\
+    Fakulteta za elektrotehniko, računalništvo in informatiko \par}
+    \vspace{0.5cm}
+
+    \vspace{4.5cm}
+    {\Huge \textbf{Nexus Orbital} \par}
+    \vspace{0.5cm}
+    {\Large Dokumentacija spletne strani in navodila za uporabo \par}
+
+    \vspace{10cm}
+    \begin{flushleft}
+        \large
+        \textbf{Člani skupine:} \\
+        Marko Štuhec \\
+        Nik-Štefan Vodušek
+    \end{flushleft}
+
+    \vfill
+    {\large Maribor, december 2026 \par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Uvod in kratek opis spletne strani}
+
+Spletna stran \textbf{Nexus Orbital} predstavlja spletno platformo podjetja, ki razvija in upravlja avtonomne satelite v zemeljski orbiti ter poslovnim in raziskovalnim naročnikom ponuja prevoz tovora v vesolje. Zasnovana je na podlagi predhodno pripravljenih žičnih modelov in seznama funkcionalnosti, njen glavni cilj pa je na enem mestu pregledno združiti predstavitev tehnologij, tehnične specifikacije satelitske flote, časovnico misij ter obrazec za povpraševanje.
+
+Spletna rešitev je sestavljena iz glavne ogrodne strani (\texttt{index.html}) in štirih vsebinskih podstrani, ki so med seboj povezane prek navigacijske vrstice in notranjih povezav:
+\begin{itemize}
+    \item \textbf{Domov (\texttt{home.html}):} Uvodna predstavitev podjetja, ključni pozivi k dejanju (Flota in Kontakt) ter pregled treh osrednjih tehnologij (laserska optična mreža, ksenonski ionski pogon, avtonomno izogibanje trkom).
+    \item \textbf{Flota (\texttt{flota.html}):} Interaktivni pregled satelitske flote (\texttt{NX-01 Relay-Com}, \texttt{NX-02 Citadel-Eye}, \texttt{NX-03 Pathfinder-Sci}) z neposrednim prikazom tehničnih specifikacij ter pregledom časovnice misij.
+    \item \textbf{Misije (\texttt{misije.html}):} Kronološki pregled preteklih, aktivnih in načrtovanih misij med letoma 2021 in 2027 z jasnimi oznakami stanja in povezavami na floto ter rezervacijo tovora.
+    \item \textbf{Kontakt (\texttt{kontakt.html}):} Kontaktni podatki nadzornega centra v Ljubljani, interaktivni zemljevid lokacije ter kontaktni obrazec za oddajo povpraševanja.
+\end{itemize}
+
+\section{Tehnični del}
+
+\subsection{Struktura projekta}
+
+Repozitorij projekta je organiziran v logične mape, ki ločujejo spletno stran, dokumentacijo, žične modele, opis funkcionalnosti in konfiguracijo za samodejno objavo:
+
+\begin{itemize}
+    \item \texttt{README.md} -- Osnovna predstavitev repozitorija in povezava do objavljene spletne strani na GitHub Pages.
+    \item \texttt{.gitignore} -- Seznam vzorcev datotek in map, ki jih Git ne sledi (pomožne datoteke pri prevajanju LaTeX dokumentov, sistemske datoteke kot je \texttt{.DS\_Store}, in nastavitve urejevalnikov).
+    \item \texttt{.github/workflows/pages.yml} -- Konfiguracija GitHub Actions za samodejno gradnjo in objavo mape \texttt{Spletna stran} na GitHub Pages ob spremembah na veji \texttt{main}.
+    \item \texttt{Spletna stran/} -- Izvorna koda spletnega mesta:
+    \begin{itemize}
+        \item \texttt{index.html} -- Začetna stran z glavo, navigacijo, nogo in glavnim elementom \texttt{iframe}.
+        \item \texttt{CSS/} -- Ločene slogovne predloge za ogrodje in posamezne podstrani (\texttt{style.css}, \texttt{home.css}, \texttt{flota.css}, \texttt{misije.css}, \texttt{kontakt.css}).
+        \item \texttt{Strani/} -- Vsebinske podstrani (\texttt{home.html}, \texttt{flota.html}, \texttt{misije.html}, \texttt{kontakt.html}) in podmapa \texttt{Sateliti/} s tehničnimi specifikacijami (\texttt{NX-01.html}, \texttt{NX-02.html}, \texttt{NX-03.html}).
+        \item \texttt{slike/} -- Slikovno gradivo za spletno stran (\texttt{Satelite\_in\_space.jpg}).
+    \end{itemize}
+    \item \texttt{Dokumentacija/} -- Dokumentacija v jeziku LaTeX (\texttt{main.tex} z analizo obstoječih rešitev in \texttt{dokumentacija\_spletne\_strani.tex} s tehnično in uporabniško dokumentacijo) ter podmapa \texttt{Slike/} s posnetki zaslona.
+    \item \texttt{Funkcionalnosti/FUNKCIONALNOSTI.md} -- Seznam načrtovanih funkcionalnosti spletne rešitve.
+    \item \texttt{Wireframe/} -- Žični modeli posameznih zaslonov in diagram toka zaslonov.
+\end{itemize}
+
+\subsection{Opis posameznih strani in njihovih povezav}
+
+Začetna datoteka \texttt{Spletna stran/index.html} predstavlja enotno ogrodje celotne spletne aplikacije. V zgornjem delu (\texttt{<header>}) vsebuje logotip \textbf{NEXUS ORBITAL} ter navigacijsko vrstico (\texttt{<nav>}) s povezavami \textit{Domov}, \textit{Flota}, \textit{Misije} in \textit{Kontakt}. Vse navigacijske povezave uporabljajo atribut \texttt{target="glavni-okvir"}, zato se izbrana podstran naloži neposredno v osrednji element \texttt{<iframe name="glavni-okvir">}, glava in noga (\texttt{<footer>}) pa ostaneta ves čas vidni.
+
+Povezave znotraj podstrani delujejo na naslednji način:
+\begin{enumerate}
+    \item \textbf{\texttt{Strani/home.html}:} Privzeto se naloži ob odprtju \texttt{index.html}. Gumb \textit{Flota} vodi na \texttt{./flota.html}, gumb \textit{Kontakt} pa na \texttt{./kontakt.html} znotraj istega okvirja. Za oblikovanje uporablja \texttt{../CSS/home.css}.
+    \item \textbf{\texttt{Strani/flota.html}:} Na levi strani vsebuje kartice za satelite \texttt{NX-01 Relay-Com}, \texttt{NX-02 Citadel-Eye} in \texttt{NX-03 Pathfinder-Sci}. Klik na gumb \textit{Prikaži specifikacije} s pomočjo atributa \texttt{target="satelit-pogled"} v ugnezdeni okvir \texttt{<iframe>} naloži ustrezno datoteko iz mape \texttt{./Sateliti/NX-01.html}, \texttt{NX-02.html} ali \texttt{NX-03.html}. Vse te datoteke uporabljajo \texttt{flota.css}.
+    \item \textbf{\texttt{Strani/misije.html}:} Prikazuje štiri kartice misij (leta 2021, 2023, 2025 in 2027). Kartica za leto 2025 vsebuje gumb \textit{Ogled flote} (povezava na \texttt{./flota.html}), kartica za leto 2027 pa gumb \textit{Rezerviraj prostor} (povezava na \texttt{./kontakt.html}). Uporablja \texttt{../CSS/misije.css}.
+    \item \textbf{\texttt{Strani/kontakt.html}:} Na levi strani prikazuje kontaktne podatke in vdelan zemljevid OpenStreetMap prek elementa \texttt{<iframe>}, na desni strani pa obrazec z obveznimi polji ter JavaScript poslušalcem dogodka \texttt{submit}, ki ob oddaji prepreči osvežitev strani, prikaže potrditveno sporočilo in ponastavi obrazec. Uporablja \texttt{../CSS/kontakt.css}.
+\end{enumerate}
+
+\subsection{Uporabljene tehnologije in orodja}
+
+\begin{table}[H]
+    \centering
+    \caption{Pregled tehnologij in orodij, uporabljenih pri razvoju projekta.}
+    \label{tab:tehnologije}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Tehnologija / orodje} & \textbf{Namen uporabe} \\
+        \midrule
+        HTML5 & Struktura začetne strani, podstrani, obrazca in elementov \texttt{iframe}. \\
+        CSS3 & Temna barvna shema, pisave, postavitev kartic in odzivnost. \\
+        Bootstrap 5.3.3 & Mrežni sistem (\texttt{row}, \texttt{col}), razmiki in slog obrazca. \\
+        Bootstrap Icons 1.11.3 & Vektorske ikone pri prikazu tehnologij na domači strani. \\
+        JavaScript & Obdelava oddaje kontaktnega obrazca in prikaz potrditve. \\
+        OpenStreetMap & Vdelan interaktivni zemljevid sedeža podjetja v Ljubljani. \\
+        Git in GitHub CLI & Verzioniranje kode na ločenih vejah in združevanje v \texttt{main}. \\
+        GitHub Actions in Pages & Samodejna objava mape \texttt{Spletna stran} ob spremembah na \texttt{main}. \\
+        LaTeX & Priprava tehnične in uporabniške dokumentacije v obliki PDF. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Prenos projekta in lokalni zagon}
+
+Za prenos in ogled spletne strani na lokalnem računalniku sledite naslednjim korakom:
+\begin{enumerate}
+    \item Klonirajte repozitorij prek Git CLI in se premaknite v mapo projekta:
+    \begin{verbatim}
+    git clone https://github.com/holymarko/nexus-orbital.git
+    cd nexus-orbital
+    \end{verbatim}
+    \item Odprite datoteko \texttt{Spletna stran/index.html} neposredno v poljubnem spletnem brskalniku (npr. Chrome, Firefox, Safari) ali pa zaženite lokalni strežnik v mapi \texttt{Spletna stran}:
+    \begin{verbatim}
+    cd "Spletna stran"
+    python3 -m http.server 8000
+    \end{verbatim}
+    \item Če ste zagnali lokalni strežnik, v brskalniku obiščite naslov \texttt{http://localhost:8000}. Za pravilen prikaz pisav Bootstrap in zemljevida OpenStreetMap je potrebna internetna povezava.
+\end{enumerate}
+
+\section{Navodila za uporabo}
+
+\subsection{Uporaba spletne strani z vidika obiskovalca}
+
+Obiskovalec se po spletni strani premika prek stalne zgornje navigacijske vrstice, kjer so na voljo štiri povezave: \textbf{Domov}, \textbf{Flota}, \textbf{Misije} in \textbf{Kontakt}. Klik na logotip \textbf{NEXUS ORBITAL} ga kadarkoli vrne na domačo stran.
+
+\begin{itemize}
+    \item \textbf{Domača stran (Slika~\ref{fig:domov}):} Obiskovalec prebere kratek opis dejavnosti podjetja in pregleda tri ključne tehnologije. Z gumboma \textit{Flota} ali \textit{Kontakt} pod uvodnim besedilom lahko neposredno skoči na pregled satelitov ali kontaktni obrazec.
+    \item \textbf{Stran Flota (Slika~\ref{fig:flota}):} Na levi strani obiskovalec izbere enega izmed treh satelitov (\texttt{NX-01}, \texttt{NX-02} ali \texttt{NX-03}) in klikne \textit{Prikaži specifikacije}. Na desni strani se takoj prikažejo masa, orbita, zmogljivost prenosa oz. ločljivost ter življenjska doba izbranega satelita. Pod floto lahko pregleda še povzetek časovnice misij.
+    \item \textbf{Stran Misije (Slika~\ref{fig:misije}):} Obiskovalec pregleda kronološki potek misij od leta 2021 do 2027 in njihov trenutni status (\texttt{COMPLETED}, \texttt{OPERATIONAL}, \texttt{SCHEDULED}). Pri aktivni misiji iz leta 2025 lahko klikne \textit{Ogled flote}, pri prihajajoči misiji leta 2027 pa \textit{Rezerviraj prostor}, kar ga preusmeri na kontaktni obrazec.
+    \item \textbf{Stran Kontakt (Slika~\ref{fig:kontakt}):} Na levi strani obiskovalec najde naslov, e-pošto in komunikacijsko frekvenco nadzornega centra ter interaktivni zemljevid, ki ga lahko približa ali oddalji. Na desni strani vpiše svoje ime, e-poštni naslov in sporočilo z opisom misije ali tovora ter s klikom na \textit{Pošlji sporočilo} odda povpraševanje.
+\end{itemize}
+
+\subsection{Posnetki zaslona spletne strani}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{spletna_domov.jpg}
+    \caption{Domača stran spletne platforme Nexus Orbital z navigacijo, uvodnim delom in pregledom tehnologij.}
+    \label{fig:domov}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{spletna_flota.png}
+    \caption{Podstran Flota s prikazom specifikacij izbranega satelita NX-01 Relay-Com in časovnico misij.}
+    \label{fig:flota}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{spletna_misije.png}
+    \caption{Podstran Misije s kronološkim pregledom odprav in oznakami njihovega stanja.}
+    \label{fig:misije}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{spletna_kontakt.jpg}
+    \caption{Podstran Kontakt s podatki nadzornega centra, zemljevidom OpenStreetMap in kontaktnim obrazcem.}
+    \label{fig:kontakt}
+\end{figure}
+
+\end{document}
