@@ -10,66 +10,76 @@
 <body>
     <main class="container">
 
-        <section>
-            <h2>Satelitska flota</h2>
-            <div>
-                <div>
-                    <div>
-                        <h4>NX-01 Relay-Com</h4>
-                        <a href="./sateliti/nx-01.html" target="satelit-pogled">Prikaži specifikacije</a>
+        <section class="mb-5">
+            <h2 class="mb-4">Satelitska flota</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 d-flex flex-column gap-3">
+                    <div class="kartica">
+                        <h4 class="mb-3">NX-01 Relay-Com</h4>
+                        <a href="./sateliti/nx-01.html" class="gumb w-100 text-center" target="satelit-pogled">Prikaži specifikacije</a>
                     </div>
 
-                    <div>
-                        <h4>NX-02 Citadel-Eye</h4>
-                        <a href="./sateliti/nx-02.html" target="satelit-pogled">Prikaži specifikacije</a>
+                    <div class="kartica">
+                        <h4 class="mb-3">NX-02 Citadel-Eye</h4>
+                        <a href="./sateliti/nx-02.html" class="gumb w-100 text-center" target="satelit-pogled">Prikaži specifikacije</a>
                     </div>
 
-                    <div>
-                        <h4>NX-03 Pathfinder-Sci</h4>
-                        <a href="./sateliti/nx-03.html" target="satelit-pogled">Prikaži specifikacije</a>
+                    <div class="kartica">
+                        <h4 class="mb-3">NX-03 Pathfinder-Sci</h4>
+                        <a href="./sateliti/nx-03.html" class="gumb w-100 text-center" target="satelit-pogled">Prikaži specifikacije</a>
                     </div>
                 </div>
 
-                <div>
-                    <iframe name="satelit-pogled" src="./sateliti/nx-01.html" title="Podrobnosti satelita"></iframe>
+                <div class="col-lg-8">
+                    <div class="kartica p-0 overflow-hidden">
+                        <iframe name="satelit-pogled" src="./sateliti/nx-01.html" class="satelit-okvir" title="Podrobnosti satelita"></iframe>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section>
-            <h2>Časovnica misij</h2>
-            <div>
-                <article>
-                    <div>
-                        <h4>Leto 2021</h4>
-                        <p>Prva testna izstrelitev in preverjanje osnovnih komunikacijskih sistemov v orbiti.</p>
-                    </div>
-                    <span>COMPLETED</span>
-                </article>
+            <h2 class="mb-4">Časovnica misij</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <article class="kartica d-flex flex-column justify-content-between">
+                        <div>
+                            <h4>Leto 2021</h4>
+                            <p>Prva testna izstrelitev in preverjanje osnovnih komunikacijskih sistemov v orbiti.</p>
+                        </div>
+                        <span class="status koncan align-self-start">COMPLETED</span>
+                    </article>
+                </div>
 
-                <article>
-                    <div>
-                        <h4>Leto 2023</h4>
-                        <p>Preizkus ksenonskega ionskega pogona in vzpostavitev povezave z nadzornim centrom.</p>
-                    </div>
-                    <span>COMPLETED</span>
-                </article>
+                <div class="col-md-6 col-lg-3">
+                    <article class="kartica d-flex flex-column justify-content-between">
+                        <div>
+                            <h4>Leto 2023</h4>
+                            <p>Preizkus ksenonskega ionskega pogona in vzpostavitev povezave z nadzornim centrom.</p>
+                        </div>
+                        <span class="status koncan align-self-start">COMPLETED</span>
+                    </article>
+                </div>
 
-                <article>
-                    <div>
-                        <h4>Leto 2025</h4>
-                        <p>Redno delovanje konstelacije za opazovanje Zemlje in prenos podatkov.</p>
-                    </div>
-                    <span>OPERATIONAL</span>
-                </article>
+                <div class="col-md-6 col-lg-3">
+                    <article class="kartica d-flex flex-column justify-content-between">
+                        <div>
+                            <h4>Leto 2025</h4>
+                            <p>Redno delovanje konstelacije za opazovanje Zemlje in prenos podatkov.</p>
+                        </div>
+                        <span class="status aktiven align-self-start">OPERATIONAL</span>
+                    </article>
+                </div>
 
-                <article>
-                    <div>
-                        <h4>Leto 2027</h4>
-                        <p>Širitev flote in odprtje dodatnih mest za komercialne ter raziskovalne tovore.</p>
-                    </div>
-                    <span>SCHEDULED</span>
-                </article>
+                <div class="col-md-6 col-lg-3">
+                    <article class="kartica nacrtovano d-flex flex-column justify-content-between">
+                        <div>
+                            <h4>Leto 2027</h4>
+                            <p>Širitev flote in odprtje dodatnih mest za komercialne ter raziskovalne tovore.</p>
+                        </div>
+                        <span class="status align-self-start">SCHEDULED</span>
+                    </article>
+                </div>
             </div>
         </section>
 

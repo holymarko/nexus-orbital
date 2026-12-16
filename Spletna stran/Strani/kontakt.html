@@ -9,52 +9,51 @@
 </head>
 <body>
     <main class="container">
-        <div>
-            <div>
+        <div class="kartica p-4">
+            <div class="row g-4">
 
-                <section>
-                    <h1>KONTAKTNI PODATKI</h1>
-                    <p>
+                <section class="col-md-6">
+                    <h1 class="h3 mb-3">KONTAKTNI PODATKI</h1>
+                    <p class="opis mb-4">
                         Za povpraševanje o rezervaciji prostora za tovor ali dodatna vprašanja izpolnite obrazec ali nas kontaktirajte prek podatkov nadzornega centra.
                     </p>
 
-                    <div>
-                        <h3>Naslov / E-pošta / Frekvenca</h3>
-                        <p><strong>Sedež podjetja:</strong> Ljubljana, Slovenija</p>
-                        <p><strong>E-pošta:</strong> info@nexus-orbital.si</p>
-                        <p><strong>Komunikacijska frekvenca:</strong> Ka-Band</p>
+                    <div class="spec-polje text-start mb-3">
+                        <h3 class="h6 text-info mb-3">Naslov / E-pošta / Frekvenca</h3>
+                        <p class="opis mb-1"><strong class="text-light">Sedež podjetja:</strong> Ljubljana, Slovenija</p>
+                        <p class="opis mb-1"><strong class="text-light">E-pošta:</strong> info@nexus-orbital.si</p>
+                        <p class="opis mb-0"><strong class="text-light">Komunikacijska frekvenca:</strong> Ka-Band</p>
                     </div>
 
-                    <div>
-                        <iframe
-                            title="Lokacija nadzornega centra Ljubljana"
-                            src="https://www.openstreetmap.org/export/embed.html?bbox=14.4850%2C46.0400%2C14.5300%2C46.0650&layer=mapnik&marker=46.0511%2C14.5051">
-                        </iframe>
-                    </div>
+                    <iframe
+                        class="zemljevid"
+                        title="Lokacija nadzornega centra Ljubljana"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=14.4850%2C46.0400%2C14.5300%2C46.0650&layer=mapnik&marker=46.0511%2C14.5051">
+                    </iframe>
                 </section>
 
-                <section>
-                    <h2>OBRAZEC ZA KONTAKT</h2>
+                <section class="col-md-6">
+                    <h2 class="h3 mb-3">OBRAZEC ZA KONTAKT</h2>
 
-                    <form id="kontakt-obrazec">
+                    <form id="kontakt-obrazec" class="d-flex flex-column gap-3">
                         <div>
-                            <label for="ime">Ime</label>
-                            <input id="ime" name="name" type="text" placeholder="Vnesite ime in priimek" required>
+                            <label for="ime" class="form-label">Ime</label>
+                            <input id="ime" name="name" type="text" class="form-control vnos" placeholder="Vnesite ime in priimek" required>
                         </div>
 
                         <div>
-                            <label for="eposta">E-pošta</label>
-                            <input id="eposta" name="email" type="email" placeholder="Vnesite e-pošto" required>
+                            <label for="eposta" class="form-label">E-pošta</label>
+                            <input id="eposta" name="email" type="email" class="form-control vnos" placeholder="Vnesite e-pošto" required>
                         </div>
 
                         <div>
-                            <label for="sporocilo">Sporočilo</label>
-                            <textarea id="sporocilo" name="message" rows="5" placeholder="Opišite vašo misijo ali tovor ..." required></textarea>
+                            <label for="sporocilo" class="form-label">Sporočilo</label>
+                            <textarea id="sporocilo" name="message" rows="5" class="form-control vnos" placeholder="Opišite vašo misijo ali tovor ..." required></textarea>
                         </div>
 
-                        <button type="submit">Pošlji sporočilo</button>
+                        <button type="submit" class="gumb w-100">Pošlji sporočilo</button>
 
-                        <div id="potrditev" hidden>
+                        <div id="potrditev" class="potrditev" hidden>
                             Vaše povpraševanje je bilo uspešno oddano.
                         </div>
                     </form>
@@ -64,6 +63,13 @@
         </div>
     </main>
 
+    <script>
+        document.getElementById("kontakt-obrazec").addEventListener("submit", function (e) {
+            e.preventDefault();
+            document.getElementById("potrditev").hidden = false;
+            this.reset();
+        });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
 </html>
